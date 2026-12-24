@@ -99,7 +99,7 @@
   <g class="planet" style="offset-path:path('M650 268A250 52 0 1 1 150 268A250 52 0 1 1 650 268');offset-distance:38%;--end:138%;animation-duration:24s"><circle r="10" fill="url(#pink)"/><ellipse rx="17" ry="4.5" fill="none" stroke="#f9a8d4" stroke-width="1.5" opacity=".7"/></g>
   <g class="planet" style="offset-path:path('M735 268A335 68 0 1 1 65 268A335 68 0 1 1 735 268');offset-distance:85%;--end:185%;animation-duration:33s"><circle r="7" fill="url(#green)"/></g>
 
-  <text x="400" y="92" font-size="64" font-weight="700" fill="#ffffff">Lekhan H R</text>
-  <text x="400" y="134" font-size="28" font-weight="500" fill="#d9ccff">CS Student · Full-Stack Developer</text>
-  <text x="400" y="170" font-size="24" fill="#f5b8fc">Exploring the universe of Cloud &amp; Blockchain</text>
+  <text x="400" y="82" font-size="64" font-weight="700" fill="#ffffff">Lekhan H R</text>
+  <text x="400" y="128" font-size="34" font-weight="500" fill="#d9ccff">CS Student · Full-Stack Developer</text>
+  <text x="400" y="172" font-size="30" fill="#f5b8fc">Exploring the universe of Cloud &amp; Blockchain</text>
 </svg>
