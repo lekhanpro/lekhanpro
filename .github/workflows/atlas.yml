@@ -1,0 +1,49 @@
+name: Redraw the star atlas
+
+# Once a day: read the public contribution year, redraw the atlas if a star or a project day changed,
+# commit the result. The token of the workflow is enough; no secret has to be set.
+# GitHub pauses scheduled workflows after 60 days without any commit. If that happens, switch it on
+# again under Actions, then "Run workflow".
+
+on:
+  schedule:
+    - cron: "47 18 * * *"   # 00:17 in Bengaluru, away from the busy full hour
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: atlas
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # to commit the new picture to this repository, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the contribution year
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: python3 atlas/fetch.py "$LOGIN"
+
+      - name: Draw, if there is something new
+        run: |
+          if git diff --quiet -- atlas/data.json; then
+            echo "Nothing new today."
+          else
+            python3 atlas/draw.py
+          fi
+
+      - name: Commit
+        run: |
+          git add atlas/data.json assets README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the star atlas"
+          git push || { git pull --rebase && git push; }
