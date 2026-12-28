@@ -155,7 +155,7 @@ def pieces(theme):
         if k%2==0: p,q=pol(a,R+4.5),pol(b,R+4.5); add(f'<path d="M{f(p[0])} {f(p[1])}A{R+4.5} {R+4.5} 0 0 1 {f(q[0])} {f(q[1])}" fill="none" stroke="{ink}" stroke-width="6"/>',min(p[0],q[0])-6,min(p[1],q[1])-6,max(p[0],q[0])+6,max(p[1],q[1])+6)
     for m in range(1,13):
         first=dt.date(2026,m,1); a=ang(first)+14.8; s=f'{first:%B}'.upper(); x,y=pol(a,470); line(pol(ang(first)-.5,ring(0)),pol(ang(first)-.5,R),fa,.6)
-        add(f'<g fill="{ink}"><g class="d">{rim_text(a,464,s,20,6)}</g><g class="p">{rim_text(a,458,s[:3],42,3)}</g></g>',x-100,y-100,x+100,y+100)
+        add(f'<g fill="{ink}"><g class="d">{rim_text(a,464,s,20,6)}</g><g class="p">{rim_text(a,455 if 5<m<9 else 460,s[:3],36,3)}</g></g>',x-100,y-100,x+100,y+100)
     for w in range(7): circ(ring(w),.6,fa,' stroke-dasharray="9 4"' if w==5 else ' stroke-dasharray="1 5"')
     for i in range(365):       # days without a contribution
         d=TO-dt.timedelta(i)
@@ -257,9 +257,9 @@ def main():
         t=INK[theme]; s=SCALE_CSS
         if theme=='dark': s+=f'<rect width="1000" height="146" rx="73" fill="{t["paper"]}"/>'
         few=[ex[0]]+ex[2:][-3:]
-        for cls,row,sz,y in (('d',ex,40,126),('p',few,60,136)):
+        for cls,row,sz,y in (('d',ex,40,126),('p',few,56,124)):
             s+=f'<g class="{cls}">'
-            for i,n in enumerate(row): x=90+i*820/(len(row)-1); s+=star(x,46,n,t)+f'<g fill="{t["ink"]}">{text(x,y,f"{n:,}",sz)}</g>'
+            for i,n in enumerate(row): x=90+i*820/(len(row)-1); s+=star(x,44,n,t)+f'<g fill="{t["ink"]}">{text(x,y,f"{n:,}",sz)}</g>'
             s+='</g>'
         out[f'assets/scale-{theme}.svg']=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 146" width="1000" height="146">{s}</svg>\n'
     for n,s in out.items(): xml.dom.minidom.parseString(s)
