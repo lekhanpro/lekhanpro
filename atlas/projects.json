@@ -1,0 +1,8 @@
+[
+ {"name":"Rewind","repo":"rewind","figure":"crayfish","drawn":"a crayfish, which swims backwards","home":"12-26","x":499,"y":287,"size":256,"rot":0},
+ {"name":"CycleCare","repo":"cyclecare","figure":"flower","drawn":"a flower with twenty-eight petals","home":"10-25","x":196,"y":478,"size":262,"rot":8},
+ {"name":"Kaval","repo":"Kaval","figure":"lantern","drawn":"a watchman's lantern","home":"07-06","x":462,"y":752,"size":290,"rot":0},
+ {"name":"termux-ai-stack","short":"termux","repo":"termux-ai-stack","figure":"tortoise","drawn":"a tortoise that carries a tower","home":"05-05","x":750,"y":719,"size":220,"rot":0},
+ {"name":"gitmortem","repo":"gitmortem","figure":"skull","drawn":"a skull","home":"03-28","x":786,"y":474,"size":202,"rot":0},
+ {"name":"Notch","repo":"notch","figure":"keys","drawn":"three keys on one ring","home":"02-14","x":748,"y":238,"size":226,"rot":0}
+]
